@@ -1,73 +1,33 @@
-import { Facebook, Twitter, Linkedin, Instagram, Github, Mail } from "lucide-react"
-import NavList from "@/components/data/NavList"
-import SocialLinks from "@/components/data/SocialLinks"
-import { Link as ScrollLink } from "react-scroll"
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import SocialLinks from '@/components/data/SocialLinks';
 
-const socialIcons = {
-    Facebook: Facebook,
-    Twitter: Twitter,
-    Linkedin: Linkedin,
-    Instagram: Instagram,
-    Github: Github,
-    Mail: Mail
-}
+const professionalLinks = SocialLinks.filter(({ label }) => ['LinkedIn', 'GitHub', 'Email'].includes(label));
 
-const Footer = () => {
-    return (
-        <section className="bg-background/50 backdrop-blur-sm border-t border-gray-600 py-15">
-            <div className="container mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 px-4">
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-xl font-bold text-foreground">Joel Mayol Jr.</h3>
-                        <p className="text-foreground text-[16px] leading-relaxed">
-                            Frontend Developer passionate about creating beautiful and functional web experiences.
-                        </p>
-                    </div>
+const Footer = ({ backToTop = '#home' }) => (
+  <footer className="border-t border-border">
+    <div className="container flex flex-wrap items-start justify-between gap-x-10 gap-y-6 py-8">
+      <Link to="/#home" className="flex items-center gap-3">
+        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary font-display font-extrabold text-[hsl(var(--on-accent))]">jm.</span>
+        <span>
+          <span className="block font-display font-semibold text-secondary-foreground">Joel Mayol Jr.</span>
+          <span className="text-xs">Thoughtful websites. Lasting impact.</span>
+        </span>
+      </Link>
+      <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <Link to="/projects" className="hover:text-primary">All projects</Link>
+        {professionalLinks.map(({ label, url }) => (
+          <a key={label} href={url} className="inline-flex items-center gap-1 hover:text-primary">
+            {label} <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div className="container flex flex-wrap items-center justify-between gap-4 border-t border-border py-4 text-sm">
+      <p>© {new Date().getFullYear()} Joel Mayol Jr.</p>
+      <a href={backToTop} className="inline-flex items-center gap-1.5 hover:text-primary">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
+    </div>
+  </footer>
+);
 
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-xl font-bold text-foreground">Quick Links</h3>
-                        <nav className="flex flex-col gap-2">
-                            {NavList.map((item, key) => (
-                                <ScrollLink
-                                    key={key}
-                                    to={item.url}
-                                    spy
-                                    smooth
-                                    duration={500}
-                                    offset={-150}
-                                    isDynamic={true}
-                                    className="text-foreground text-[16px] hover:text-primary transition-colors cursor-pointer"
-                                >
-                                    {item.label}
-                                </ScrollLink>
-                            ))}
-                        </nav>
-                    </div>
-
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-xl font-bold text-foreground">Connect</h3>
-                        <div className="flex flex-row gap-4">
-                            {SocialLinks.map((link, key) => {
-                                const IconComponent = socialIcons[link.icon]
-                                return (
-                                    <a
-                                        key={key}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-foreground hover:text-primary transition-colors"
-                                        aria-label={link.label}
-                                    >
-                                        <IconComponent size={24} />
-                                    </a>
-                                )
-                            })}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
-}
-
-export default Footer
+export default Footer;

@@ -1,80 +1,75 @@
-import { Facebook, Twitter, Linkedin, Instagram, Github, Mail } from "lucide-react"
-import Typewriter from 'typewriter-effect'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useRef } from 'react'
-import { useGSAP } from "@gsap/react"
-gsap.registerPlugin(ScrollTrigger)
+import { ArrowDown, ArrowUpRight, Code2, Gauge, Layers3, MapPin } from 'lucide-react';
+import { getYearsOfExperience } from '@/components/data/WorkExperience';
+import Portrait from '@/assets/images/profile.webp';
 
-const Hero = () => {
-
-
-  useGSAP(() => {
-    gsap.to('.social-icons', {
-      y: 10, ease: "bounce.out",
-      stagger: {
-        each: 0.5,
-        repeat: -1,
-        yoyo: true,
-      }
-    });
-  }, {});
-
-  return (
-    <section id='home' className='relative min-h-screen flex flex-col items-center justify-center py-10 px-2 sm:px-4 w-full'>
-      <div className='container text-center'>
-        <div className='tracking-tight mb-5 font-semibold'>
-          <h1 className='space-y-3 flex flex-col tracking-wide mb-10'>
-            <span className="text-[25px]">Welcome</span>
-            <span className="flex justify-center items-center lg:flex-col flex-col">
-              <span className='font-bold text-[9.5vw] sm:text-[7vw] md:text-[65px] text-secondary-foreground'>I'm <span className="font-bold text-[9.5vw] sm:text-[7vw] md:text-[65px] text-primary inline-block">Joel Mayol Jr.</span></span>
-              <span className='font-semibold text-[6.5vw] sm:text-[5vw] md:text-[45px] text-primary'>Frontend Developer!</span>
-            </span>
+const Hero = () => (
+  <section id="home">
+    <div className="container">
+      <div className="grid items-center gap-12 py-14 md:grid-cols-[1.15fr_1fr] md:gap-10 md:py-20 lg:gap-20 lg:py-24">
+        <div>
+          <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" /> Available for new opportunities
+          </p>
+          <h1 className="text-[clamp(3.7rem,7vw,6rem)] font-semibold leading-[1.02] tracking-[-0.075em]">
+            Good design.<br />
+            Clean code.<br />
+            <span className="text-primary">Real impact.</span>
           </h1>
-          <h2>
-            <span className="flex items-center gap-x-3 min-w-full md:min-w-xl justify-center mx-auto flex-col md:flex-row font-semibold text-[6.5vw] sm:text-3xl md:text-4xl">I'm expert in:
-              <span className='text-[6.5vw] font-bold min-h-[77px] sm:min-h-auto sm:text-3xl md:text-4xl inline-block md:inline-block text-primary-foreground'>
-                <Typewriter
-                  options={{
-                    strings: ['WordPress Development', 'Theme Customization', 'Responsive Design', 'Website Development', 'Website Maintenance', 'Performance Optimization'],
-                    autoStart: true,
-                    loop: true,
-                    cursor: '_'
-                  }}
-                />
+          <p className="mt-6 max-w-[43ch] text-base leading-relaxed">
+            Hi, I’m <strong className="font-semibold text-secondary-foreground">Joel Mayol Jr.</strong> — a WordPress developer turning thoughtful designs into powerful web experiences.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#projects" className="button button-primary">Explore my work <ArrowDown size={17} aria-hidden="true" /></a>
+            <a href="#contact" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary-foreground hover:text-primary">
+              Let’s work together <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
+            <span>WordPress development</span><span className="text-primary" aria-hidden="true">·</span>
+            <span>Frontend</span><span className="text-primary" aria-hidden="true">·</span>
+            <span>Technical SEO</span>
+          </p>
+        </div>
+
+        <figure className="portrait-frame">
+          <div className="portrait-card">
+            <div aria-hidden="true" className="flex items-center justify-between px-5 py-3 text-primary">
+              <span className="flex gap-1.5">
+                <span className="size-1.5 rounded-full bg-current" />
+                <span className="size-1.5 rounded-full bg-current opacity-60" />
+                <span className="size-1.5 rounded-full bg-current opacity-30" />
               </span>
-            </span>
-          </h2>
-        </div>
-
-        <div className='flex flex-col md:flex-row gap-x-1 items-center justify-center'>
-          <a href="#about" className='cta-button border-2 border-primary bg-primary w-full md:w-60 text-white'>About Me</a>
-          <a href="#contact" className='cta-button border-2 border-primary w-full md:w-60'>Let's Talk</a>
-        </div>
-
-        <div className='grid grid-cols-3 sm:grid-cols-6 mt-10 gap-3 gap-y-7 max-w-md mx-auto place-items-center justify-items-center'>
-          <a href="https://www.facebook.com/joel.mayol.9" className='social-icons'>
-            <Facebook />
-          </a>
-          <a href="https://twitter.com/joelmayol0895" className='social-icons'>
-            <Twitter />
-          </a>
-          <a href="https://www.linkedin.com/in/joel-mayol-35674b21b/" className='social-icons'>
-            <Linkedin />
-          </a>
-          <a href="https://www.instagram.com/joelmayol_jr/" className='social-icons'>
-            <Instagram />
-          </a>
-          <a href="https://github.com/joelmayol0895" className='social-icons'>
-            <Github />
-          </a>
-          <a href="mailto:joelmayol0895@gmail.com" className='social-icons'>
-            <Mail />
-          </a>
-        </div>
+              <Code2 size={18} />
+            </div>
+            <img src={Portrait} alt="Joel Mayol Jr." fetchPriority="high" className="aspect-[1.16] w-full object-cover object-[center_35%]" />
+            <figcaption className="flex items-center justify-between gap-4 px-5 py-4">
+              <span>
+                <strong className="font-display text-secondary-foreground">Joel Mayol Jr.</strong>
+                <span className="mt-1 flex items-center gap-1.5 text-xs">
+                  <MapPin size={13} aria-hidden="true" /> Cebu City, Philippines
+                </span>
+              </span>
+              <span aria-hidden="true" className="font-display text-3xl font-extrabold tracking-tighter text-primary">jm.</span>
+            </figcaption>
+          </div>
+        </figure>
       </div>
-    </section>
-  )
-}
+      <ul className="grid gap-y-5 border-y border-border py-6 sm:grid-cols-3 sm:divide-x sm:divide-border">
+        <li className="flex items-center gap-3 sm:pr-4">
+          <strong className="font-display text-3xl leading-none text-primary">{getYearsOfExperience()}+</strong>
+          <span className="text-sm">Years in web development</span>
+        </li>
+        <li className="flex items-center gap-3 sm:px-4">
+          <Layers3 size={23} aria-hidden="true" className="shrink-0 text-primary" />
+          <span className="text-sm">Custom-built WordPress experiences</span>
+        </li>
+        <li className="flex items-center gap-3 sm:pl-4">
+          <Gauge size={23} aria-hidden="true" className="shrink-0 text-primary" />
+          <span className="text-sm">Performance-minded. Detail-driven.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+);
 
-export default Hero
+export default Hero;

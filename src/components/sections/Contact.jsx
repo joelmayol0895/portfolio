@@ -1,63 +1,69 @@
-import { Send } from 'lucide-react'
-import emailjs from 'emailjs-com'
-import { useState } from 'react'
-import Swal from 'sweetalert2'
+import { ArrowUpRight, MapPin, Send } from 'lucide-react';
+import emailjs from 'emailjs-com';
+import { useState } from 'react';
+
+const fields = [
+  { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
+  { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email' },
+  { name: 'number', label: 'Phone', type: 'tel', autoComplete: 'tel' },
+  { name: 'subject', label: 'What can I help you with?', type: 'text' },
+];
 
 const Contact = () => {
+  const [status, setStatus] = useState('idle');
 
-  const [formData, setFormData] = useState({
-    name: "",
-    subject: "",
-    email: "",
-    number: "",
-    message: ""
-  })
+  const handleSubmit = async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus('sending');
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
-    emailjs.sendForm(import.meta.env.VITE_SERVICE_ID, import.meta.env.VITE_TEMPLATE_ID, e.target, import.meta.env.VITE_PUBLIC_KEY).then((result) => {
-      Swal.fire({
-        position: "center",
-        icon: "success",
-        title: "You have successfully submitted",
-        timer: 2000
-      });
-      setFormData({ name: "", email: "", subject: "", number: "", message: "" })
-    }).catch(() => alert("Opps! Something went wrong"))
-  }
+    try {
+      await emailjs.sendForm(import.meta.env.VITE_SERVICE_ID, import.meta.env.VITE_TEMPLATE_ID, form, import.meta.env.VITE_PUBLIC_KEY);
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
+  };
 
   return (
-    <section id='contact' className='bg-background-secondary'>
-      <div className='container min-h-auto flex flex-col items-center justify-center py-15 px-5 md:p-20 text-center space-y-9'>
-        <h2 className='text-[9vw] sm:text-[8vw] md:text-[45px] font-bold tracking-tight mb-7 text-secondary-foreground'>Get <span className='text-primary'>In Touch</span></h2>
+    <section id="contact" className="section-space">
+      <div className="container">
+        <div className="relative grid gap-8 overflow-hidden rounded-2xl border border-border bg-background-secondary before:absolute before:top-0 before:left-6 before:h-0.5 before:w-20 before:bg-primary sm:before:left-9 lg:before:left-12 p-6 sm:p-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:p-12">
+          <div>
+            <h2 className="section-title">Your next idea.<br />Our next <span className="text-primary">project.</span></h2>
+            <p className="mt-4 max-w-[36ch] leading-relaxed">Have a WordPress build, a frontend project, or a website that could work harder? I’d love to hear about it.</p>
+            <a href="mailto:joelmayol0895@gmail.com" className="mt-6 inline-flex max-w-full items-center gap-2 break-all font-semibold text-primary hover:underline">
+              joelmayol0895@gmail.com <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+            </a>
+            <p className="mt-5 flex items-center gap-2 text-sm"><MapPin size={15} className="text-primary" aria-hidden="true" /> Cebu City, Philippines</p>
+          </div>
 
-        <div className='w-full md:p-8 flex flex-col justify-center items-center'>
-          <form className='w-full md:w-[600px] flex flex-col gap-y-5' onSubmit={handleSubmit}>
-            <div className='flex flex-col md:flex-row gap-y-5 md:gap-x-5 justify-around'>
-              <input type='text' id='name' name='name' required value={formData.name} className='w-full px-4 py-3 rounded-md border-2 border-input border-primary focus:border-b-primary-foreground text-foreground' placeholder='Full Name' onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
-
-              <input type='email' id='email' name='email' required value={formData.email} className='w-full px-4 py-3 rounded-md border-2 border-input border-primary focus:border-b-primary-foreground' placeholder='Email Address' onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
-            </div>
-
-            <div className='flex flex-col md:flex-row gap-y-5 md:gap-x-5 justify-around'>
-              <input type='text' id='number' name='number' required value={formData.number} className='w-full px-4 py-3 rounded-md border-2 border-input border-primary focus:border-b-primary-foreground' placeholder='Phone Number' onChange={(e) => setFormData({ ...formData, number: e.target.value })} />
-
-              <input type='text' id='subject' name='subject' value={formData.subject} required className='w-full px-4 py-3 rounded-md border-2 border-input border-primary focus:border-b-primary-foreground' placeholder='Subject' onChange={(e) => setFormData({ ...formData, subject: e.target.value })} />
-            </div>
-
-            <div className='flex flex-col md:flex-row gap-y-5 md:gap-x-5 justify-around'>
-              <textarea type='text' id='message' name='message' required value={formData.message} className='w-full px-4 py-3 rounded-md border-2 border-input border-primary focus:border-b-primary-foreground h-[200px] resize-none' placeholder='Message' onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
-            </div>
-
-            <div className='flex flex-col md:flex-row gap-y-5 md:gap-x-5 justify-around'>
-              <button type='submit' className='text-white cursor-pointer cta-button border-2 border-primary bg-primary w-full md:w-60 flex flex-row justify-center items-baseline gap-x-2 mx-auto'>Submit <Send size={16} /></button>
+          <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+            {fields.map(({ name, label, type, autoComplete }) => (
+              <label key={name} className="grid gap-2 text-sm font-medium text-secondary-foreground">
+                {label}
+                <input required type={type} name={name} autoComplete={autoComplete} className="field" />
+              </label>
+            ))}
+            <label className="grid gap-2 text-sm font-medium text-secondary-foreground sm:col-span-2">
+              A little about your project
+              <textarea name="message" placeholder="Tell me what you have in mind…" required rows={4} className="field resize-y" />
+            </label>
+            <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+              <button type="submit" disabled={status === 'sending'} className="button button-primary cursor-pointer disabled:cursor-wait disabled:opacity-60">
+                {status === 'sending' ? 'Sending…' : 'Let’s start a conversation'} <Send size={15} aria-hidden="true" />
+              </button>
+              <p role="status" className="text-sm">
+                {status === 'sent' && 'Message sent. Thank you!'}
+                {status === 'error' && 'Your message couldn’t be sent. Please try again or reach me by email.'}
+              </p>
             </div>
           </form>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

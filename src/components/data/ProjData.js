@@ -21,6 +21,21 @@ import Proj20 from '@/assets/images/20.webp'
 import Proj21 from '@/assets/images/21.webp'
 import Proj22 from '@/assets/images/22.webp'
 
+import OgisBrdge from '@/assets/images/ogis-brdge.webp'
+import Eisync from '@/assets/images/eisync.webp'
+import OgisOculus from '@/assets/images/ogis-oculus.webp'
+import OgisPhilippines from '@/assets/images/ogis-phil.webp'
+import FasttrackSolutions from '@/assets/images/fasttrack.webp'
+import FitAcademy from '@/assets/images/fitacademy.webp'
+import FasttrackDataSolutionsPh from '@/assets/images/fds-ph.webp'
+import FasttrackDataSolutionsSg from '@/assets/images/fds-sg.webp'
+import FasttrackManagedServices from '@/assets/images/fms.webp'
+import Smartbooks from '@/assets/images/smartbooks.webp'
+import CloudTechErp from '@/assets/images/cloudtech.webp'
+import CloudTechErpSg from '@/assets/images/cloudtech-sg.webp'
+import CloudTechStaging from '@/assets/images/cloudtech-stg.webp'
+import SmartbooksStaging from '@/assets/images/smartbooks-stg.webp'
+
 const ProjData = [
     {
         id: 1,
@@ -157,5 +172,32 @@ const ProjData = [
     }
 ];
   
-export default ProjData;
-  
+export const customThemeProjects = ProjData.map(({ alt, img, url }) => ({
+  name: alt,
+  img,
+  url,
+  stack: 'WordPress · Custom theme',
+}));
+const wordpressProjects = [
+  { name: 'OGIS Brdge', url: 'https://ogis-brdge.com/', img: OgisBrdge, role: 'Built from scratch', featured: true },
+  { name: 'EISync', url: 'https://ogis-eisync.com/', img: Eisync, role: 'Built from scratch', featured: true },
+  { name: 'OGIS Oculus', url: 'https://ogis-oculus.com/', img: OgisOculus, role: 'Built from scratch', featured: true },
+  { name: 'OGIS Philippines', url: 'https://ogisphilippines.com', img: OgisPhilippines, role: 'Maintained' },
+  { name: 'Fasttrack Solutions', url: 'https://fasttrackph.com', img: FasttrackSolutions, role: 'Maintained' },
+  { name: 'FIT Academy', url: 'https://fitacademy.ph', img: FitAcademy, role: 'Maintained' },
+  { name: 'Fasttrack Data Solutions PH', url: 'https://fasttrackdatasolutions.ph', img: FasttrackDataSolutionsPh, role: 'Maintained' },
+  { name: 'Fasttrack Data Solutions SG', url: 'https://fasttrackdatasolutions.sg', img: FasttrackDataSolutionsSg, role: 'Maintained' },
+  { name: 'Fasttrack Managed Services', url: 'https://fasttrackmanagedservices.com', img: FasttrackManagedServices, role: 'Maintained' },
+  { name: 'Smartbooks', url: 'https://smartbooks.com.ph', img: Smartbooks, role: 'Maintained' },
+  { name: 'CloudTech ERP', url: 'https://cloudtecherp.com', img: CloudTechErp, role: 'Maintained', stack: 'WordPress · Elementor' },
+  { name: 'CloudTech ERP SG', url: 'https://cloudtecherp.sg', img: CloudTechErpSg, role: 'Maintained', stack: 'WordPress · Elementor' },
+  { name: 'CT ERP Staging', url: 'https://ct2026.fasttrackdatasolutions.ph/', img: CloudTechStaging, role: 'Built from scratch' },
+  { name: 'SB Staging', url: 'https://smartbooks.fasttrackdatasolutions.ph/', img: SmartbooksStaging, role: 'Built from scratch' },
+].map(project => ({
+  stack: 'WordPress · Divi · Custom child theme template',
+  ...project,
+}));
+
+export const featuredProjects = wordpressProjects.filter(project => project.featured);
+export const builtProjects = wordpressProjects.filter(project => project.role === 'Built from scratch');
+export const maintainedProjects = wordpressProjects.filter(project => project.role === 'Maintained');

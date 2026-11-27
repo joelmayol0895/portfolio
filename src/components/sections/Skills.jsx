@@ -1,51 +1,48 @@
-import SkillsData from "../data/SkillsData"
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useRef } from 'react'
-import { useGSAP } from "@gsap/react"
-gsap.registerPlugin(ScrollTrigger)
+import { Code2, Figma, Gauge, Layers3, Search, Workflow } from 'lucide-react';
+import SkillsData from '../data/SkillsData';
 
-const Skills = () => {
+const icons = {
+  wordpress: Layers3,
+  frontend: Code2,
+  'technical-seo': Gauge,
+  'seo-tools': Search,
+  design: Figma,
+  deployment: Workflow,
+};
 
-  // useGSAP(() => {
-  //   gsap.to('.skill-set',
-  //     {
-  //       y: 10,
-  //       ease: "none",
-  //       duration: 3,
-  //       stagger: {
-  //         each: 0.5,
-  //         repeat: -1,   
-  //         yoyoEase: true,
-  //       }
-  //   });
-  // }, {});
-
-  return (
-    <section id="skills" className='bg-background-secondary'>
-      <div className='container min-h-auto flex flex-col items-center justify-center py-15 md:p-20 text-center space-y-9'>
-        <h2 className='text-[9vw] sm:text-[8vw] md:text-[45px] font-bold tracking-tight mb-7 text-secondary-foreground'>My <span className='text-primary'>Skills</span></h2>
-        <div className='w-full'>
-          <h3 className='text-[6.5vw] sm:text-[4.5vw] md:text-3xl font-semibold mb-5'><span className='text-primary-foreground'>Essential Tools</span> that I'm using</h3>
-          <p className="text-[16px]">Discover the powerful tools and technologies I use to create exceptional, high-performing websites & application</p>
-        </div>
-
-        <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 justify-around text-left w-full gap-x-4 gap-y-7 isolate'>
-          {SkillsData.map((skills, key) => (
-            <div className='skill-set relative flex flex-row px-3 rounded-xl items-center h-20 bg-background overflow-hidden' key={key}>
-              <div className="relative z-10 flex flex-row">
-                <img src={skills.icon} alt="Figma" className='size-11 mr-2 bg-foreground/20 rounded-md p-2' />
-                <div className='flex flex-col'>
-                  <h3>{skills.label}</h3>
-                  <p className='text-foreground/70 leading-none'>{skills.caption}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+const Skills = () => (
+  <section id="skills" className="border-y border-border bg-background-secondary">
+    <div className="container section-space">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="section-title">The right tools.<br />The right <span className="text-primary">approach.</span></h2>
+        <p className="max-w-[35ch] text-sm leading-relaxed">A versatile toolkit to take your project from the first idea to the final launch.</p>
       </div>
-    </section>
-  )
-}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SkillsData.map(({ id, label, caption, skills }) => {
+          const Icon = icons[id];
 
-export default Skills
+          return (
+            <section key={id} className="rounded-2xl border border-border bg-background/65 p-5 transition-colors hover:border-primary/55 sm:p-6">
+              <div className="mb-4 flex flex-col items-start gap-4">
+                <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <Icon size={19} aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold leading-tight">{label}</h3>
+              </div>
+              <p className="mb-4 text-sm">{caption}</p>
+              <ul className="flex flex-wrap gap-2">
+                {skills.map(skill => (
+                  <li key={skill} className="rounded-lg border border-border bg-background-secondary/55 px-2.5 py-1.5 text-sm leading-snug">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+export default Skills;
