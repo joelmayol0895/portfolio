@@ -16,6 +16,7 @@ const Footer = ({ backToTop = '#home' }) => (
       </Link>
       <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <Link to="/projects" className="hover:text-primary">All projects</Link>
+        <Link to="/resume" className="hover:text-primary">Résumé</Link>
         {professionalLinks.map(({ label, url }) => (
           <a key={label} href={url} className="inline-flex items-center gap-1 hover:text-primary">
             {label} <ArrowUpRight size={13} aria-hidden="true" />

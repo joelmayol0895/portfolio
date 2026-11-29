@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import LoadingScreen from './components/LoadingScreen';
 import Home from './components/pages/Home';
 import AllProjects from './components/pages/AllProjects';
+import Resume from './components/pages/Resume';
 import NotFound from './components/pages/NotFound';
 
 const App = () => {
@@ -42,6 +43,7 @@ const App = () => {
           <Routes>
             <Route index element={<Home />} />
             <Route path="projects" element={<AllProjects />} />
+            <Route path="resume" element={<Resume />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

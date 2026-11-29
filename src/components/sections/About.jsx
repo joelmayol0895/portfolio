@@ -1,5 +1,5 @@
-import { ArrowDownToLine, MapPin } from 'lucide-react';
-import Resume from '@/assets/images/Resume.pdf';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const About = () => (
   <section id="about" className="border-y border-border bg-background-secondary">
@@ -12,7 +12,7 @@ const About = () => (
         <p className="text-lg text-secondary-foreground">I care about the details that make a website feel right — the layout, the interactions, the speed, and everything in between.</p>
         <p>I build custom WordPress themes, child templates, and reusable components. Working with Divi and Elementor, I translate Figma designs into responsive websites that are easy to use and easy to maintain.</p>
         <p>Beyond the interface, I dig into technical SEO: crawl and indexing diagnostics, Core Web Vitals, and structured data. Because a great website should work as well as it looks.</p>
-        <a href={Resume} download="Joel-Mayol-Resume.pdf" className="button mt-1 border-primary text-primary hover:bg-primary/10">Download Resume <ArrowDownToLine size={17} aria-hidden="true" /></a>
+        <Link to="/resume" className="button button-primary">View résumé <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
     </div>
   </section>

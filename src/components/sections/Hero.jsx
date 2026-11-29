@@ -20,7 +20,7 @@ const Hero = () => (
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#projects" className="button button-primary">Explore my work <ArrowDown size={17} aria-hidden="true" /></a>
-            <a href="#contact" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary-foreground hover:text-primary">
+            <a href="#contact" className="button border-primary text-secondary-foreground hover:bg-primary/10">
               Let’s work together <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>

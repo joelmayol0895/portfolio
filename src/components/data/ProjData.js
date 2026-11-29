@@ -180,7 +180,7 @@ export const customThemeProjects = ProjData.map(({ alt, img, url }) => ({
 }));
 const wordpressProjects = [
   { name: 'OGIS Brdge', url: 'https://ogis-brdge.com/', img: OgisBrdge, role: 'Built from scratch', featured: true },
-  { name: 'EISync', url: 'https://ogis-eisync.com/', img: Eisync, role: 'Built from scratch', featured: true },
+  { name: 'OGIS EISync', url: 'https://ogis-eisync.com/', img: Eisync, role: 'Built from scratch', featured: true },
   { name: 'OGIS Oculus', url: 'https://ogis-oculus.com/', img: OgisOculus, role: 'Built from scratch', featured: true },
   { name: 'OGIS Philippines', url: 'https://ogisphilippines.com', img: OgisPhilippines, role: 'Maintained' },
   { name: 'Fasttrack Solutions', url: 'https://fasttrackph.com', img: FasttrackSolutions, role: 'Maintained' },
@@ -191,8 +191,8 @@ const wordpressProjects = [
   { name: 'Smartbooks', url: 'https://smartbooks.com.ph', img: Smartbooks, role: 'Maintained' },
   { name: 'CloudTech ERP', url: 'https://cloudtecherp.com', img: CloudTechErp, role: 'Maintained', stack: 'WordPress · Elementor' },
   { name: 'CloudTech ERP SG', url: 'https://cloudtecherp.sg', img: CloudTechErpSg, role: 'Maintained', stack: 'WordPress · Elementor' },
-  { name: 'CT ERP Staging', url: 'https://ct2026.fasttrackdatasolutions.ph/', img: CloudTechStaging, role: 'Built from scratch' },
-  { name: 'SB Staging', url: 'https://smartbooks.fasttrackdatasolutions.ph/', img: SmartbooksStaging, role: 'Built from scratch' },
+  { name: 'CloudTech ERP - Staging', url: 'https://ct2026.fasttrackdatasolutions.ph/', img: CloudTechStaging, role: 'Built from scratch' },
+  { name: 'Smartbooks -Staging', url: 'https://smartbooks.fasttrackdatasolutions.ph/', img: SmartbooksStaging, role: 'Built from scratch' },
 ].map(project => ({
   stack: 'WordPress · Divi · Custom child theme template',
   ...project,
