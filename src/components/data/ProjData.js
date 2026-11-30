@@ -60,12 +60,14 @@ const ProjData = [
         img: Proj4,
         alt: "AA Automotive",
         url: "http://www.aasalesrepair.com/",
+        available: false,
     },
     {
         id: 5,
         img: Proj5,
         alt: "Rena Consulting",
         url: "https://www.renaconsulting.net/",
+        available: false,
     },
     {
         id: 6,
@@ -78,12 +80,14 @@ const ProjData = [
         img: Proj7,
         alt: "StatCare Staffing",
         url: "http://www.statcarestaffingpllc.com/",
+        available: false,
     },
     {
         id: 8,
         img: Proj8,
         alt: "Humble Hearts",
         url: "http://www.humbleheartshcs.com/#",
+        available: false,
     },
     {
         id: 9,
@@ -162,6 +166,7 @@ const ProjData = [
         img: Proj21,
         alt: "Golden Age",
         url: "https://www.goldenagecarehomeagency.com/",
+        available: false,
     },
     {
         id: 22,
@@ -172,32 +177,37 @@ const ProjData = [
     }
 ];
   
-export const customThemeProjects = ProjData.map(({ alt, img, url }) => ({
+const developedRole = 'Personally developed';
+const managedRole = 'Managed';
+
+export const customThemeProjects = ProjData.map(({ alt, img, url, available }) => ({
   name: alt,
   img,
   url,
+  available,
+  role: developedRole,
   stack: 'WordPress · Custom theme',
-}));
+})).sort((a, b) => Number(a.available === false) - Number(b.available === false));
 const wordpressProjects = [
-  { name: 'OGIS Brdge', url: 'https://ogis-brdge.com/', img: OgisBrdge, role: 'Built from scratch', featured: true },
-  { name: 'OGIS EISync', url: 'https://ogis-eisync.com/', img: Eisync, role: 'Built from scratch', featured: true },
-  { name: 'OGIS Oculus', url: 'https://ogis-oculus.com/', img: OgisOculus, role: 'Built from scratch', featured: true },
-  { name: 'OGIS Philippines', url: 'https://ogisphilippines.com', img: OgisPhilippines, role: 'Maintained' },
-  { name: 'Fasttrack Solutions', url: 'https://fasttrackph.com', img: FasttrackSolutions, role: 'Maintained' },
-  { name: 'FIT Academy', url: 'https://fitacademy.ph', img: FitAcademy, role: 'Maintained' },
-  { name: 'Fasttrack Data Solutions PH', url: 'https://fasttrackdatasolutions.ph', img: FasttrackDataSolutionsPh, role: 'Maintained' },
-  { name: 'Fasttrack Data Solutions SG', url: 'https://fasttrackdatasolutions.sg', img: FasttrackDataSolutionsSg, role: 'Maintained' },
-  { name: 'Fasttrack Managed Services', url: 'https://fasttrackmanagedservices.com', img: FasttrackManagedServices, role: 'Maintained' },
-  { name: 'Smartbooks', url: 'https://smartbooks.com.ph', img: Smartbooks, role: 'Maintained' },
-  { name: 'CloudTech ERP', url: 'https://cloudtecherp.com', img: CloudTechErp, role: 'Maintained', stack: 'WordPress · Elementor' },
-  { name: 'CloudTech ERP SG', url: 'https://cloudtecherp.sg', img: CloudTechErpSg, role: 'Maintained', stack: 'WordPress · Elementor' },
-  { name: 'CloudTech ERP - Staging', url: 'https://ct2026.fasttrackdatasolutions.ph/', img: CloudTechStaging, role: 'Built from scratch' },
-  { name: 'Smartbooks -Staging', url: 'https://smartbooks.fasttrackdatasolutions.ph/', img: SmartbooksStaging, role: 'Built from scratch' },
+  { name: 'OGIS Brdge', url: 'https://ogis-brdge.com/', img: OgisBrdge, role: developedRole, featured: true },
+  { name: 'OGIS EISync', url: 'https://ogis-eisync.com/', img: Eisync, role: developedRole, featured: true },
+  { name: 'OGIS Oculus', url: 'https://ogis-oculus.com/', img: OgisOculus, role: developedRole, featured: true },
+  { name: 'OGIS Philippines', url: 'https://ogisphilippines.com', img: OgisPhilippines, role: managedRole },
+  { name: 'Fasttrack Solutions', url: 'https://fasttrackph.com', img: FasttrackSolutions, role: managedRole },
+  { name: 'FIT Academy', url: 'https://fitacademy.ph', img: FitAcademy, role: managedRole },
+  { name: 'Fasttrack Data Solutions PH', url: 'https://fasttrackdatasolutions.ph', img: FasttrackDataSolutionsPh, role: managedRole },
+  { name: 'Fasttrack Data Solutions SG', url: 'https://fasttrackdatasolutions.sg', img: FasttrackDataSolutionsSg, role: managedRole },
+  { name: 'Fasttrack Managed Services', url: 'https://fasttrackmanagedservices.com', img: FasttrackManagedServices, role: managedRole },
+  { name: 'Smartbooks', url: 'https://smartbooks.com.ph', img: Smartbooks, role: managedRole },
+  { name: 'CloudTech ERP', url: 'https://cloudtecherp.com', img: CloudTechErp, role: managedRole, stack: 'WordPress · Elementor' },
+  { name: 'CloudTech ERP SG', url: 'https://cloudtecherp.sg', img: CloudTechErpSg, role: managedRole, stack: 'WordPress · Elementor' },
+  { name: 'CloudTech ERP - Staging', url: 'https://ct2026.fasttrackdatasolutions.ph/', img: CloudTechStaging, role: developedRole },
+  { name: 'Smartbooks -Staging', url: 'https://smartbooks.fasttrackdatasolutions.ph/', img: SmartbooksStaging, role: developedRole },
 ].map(project => ({
   stack: 'WordPress · Divi · Custom child theme template',
   ...project,
 }));
 
 export const featuredProjects = wordpressProjects.filter(project => project.featured);
-export const builtProjects = wordpressProjects.filter(project => project.role === 'Built from scratch');
-export const maintainedProjects = wordpressProjects.filter(project => project.role === 'Maintained');
+export const builtProjects = wordpressProjects.filter(project => project.role === developedRole);
+export const managedProjects = wordpressProjects.filter(project => project.role === managedRole);

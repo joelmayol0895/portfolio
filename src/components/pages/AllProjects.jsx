@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 import ProjectGrid from '@/components/ProjectGrid';
 import ThemeToggle from '@/components/ThemeToggle';
 import Footer from '@/components/sections/Footer';
-import { builtProjects, maintainedProjects, customThemeProjects } from '@/components/data/ProjData';
+import { builtProjects, managedProjects, customThemeProjects } from '@/components/data/ProjData';
 
 const projectGroups = [
   { id: 'divi-builds', title: 'Divi Development', projects: builtProjects },
-  { id: 'maintenance', title: 'Website Maintenance', projects: maintainedProjects },
+  { id: 'maintenance', title: 'Website Management', projects: managedProjects },
   { id: 'custom-themes', title: 'Custom Theme Development', projects: customThemeProjects },
 ];
 
